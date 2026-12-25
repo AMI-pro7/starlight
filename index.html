@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Свет дня рождения: ваша настоящая звезда</title>
+<meta name="description" content="Настоящая звезда, чей свет вышел примерно в день вашего рождения и долетает до Земли сегодня ночью. Введите дату и полетите вместе со светом.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0813">
+<meta name="counter" content="https://fivra.tech/favicon.svg">
+<link rel="canonical" href="https://ami-pro7.github.io/starlight/"><link rel="alternate" hreflang="ru" href="https://ami-pro7.github.io/starlight/"><link rel="alternate" hreflang="en" href="https://ami-pro7.github.io/starlight/en/"><link rel="alternate" hreflang="x-default" href="https://ami-pro7.github.io/starlight/en/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Свет дня рождения"><meta property="og:locale" content="ru_RU"><meta property="og:url" content="https://ami-pro7.github.io/starlight/"><meta property="og:title" content="Свет дня рождения: ваша настоящая звезда"><meta property="og:description" content="Настоящая звезда, чей свет летел к вам всю жизнь. Введите дату рождения и полетите вместе с ним."><meta property="og:image" content="https://ami-pro7.github.io/starlight/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Свет, который летел всю жизнь"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="touch.png">
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header>
+  <div id="stage"><canvas id="film" role="img" data-a="aria-label:canvas" aria-label="Фильм: свет летит от звезды к Земле"></canvas></div>
+  <div class="top"><a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 17 8" stroke="var(--star)" stroke-width="2.4" stroke-linecap="round"/><circle cx="18.5" cy="6.5" r="4" fill="#fff"/></svg><span data-t="brand">Свет дня рождения</span></a><button class="lang" id="lang" type="button" lang="en">English</button></div>
+  <div class="say" id="top">
+    <p id="gift" class="hide"></p>
+    <h1 data-t="h1">Свет, который летел всю жизнь</h1>
+    <p data-t="lede">У каждой даты рождения есть настоящая звезда. Её свет вышел примерно в те дни и всё это время летел к Земле. Сегодня ночью он долетает.</p>
+    <form class="go" id="go"><label for="born"><span data-t="born">Дата рождения</span><input id="born" type="date" min="1928-01-01" required></label><button class="main" type="submit" id="goB">Полететь со светом</button></form>
+    <p id="said" aria-live="polite"></p>
+    <p class="small" data-t="hint">Фильм идёт около минуты. Лучше со звуком.</p>
+  </div>
+  <div id="bar"><button id="pause" type="button">Пауза</button><input id="seek" type="range" min="0" max="1000" value="0" data-a="aria-label:seek" aria-label="Место в фильме"><button id="mute" type="button" aria-pressed="true" data-t="sound">Звук</button><button id="close" type="button" data-t="close">Закрыть</button></div>
+  <div id="end"><h2 id="endH"></h2><div class="act"><button class="main" id="endGo" type="button"></button><button id="endSend" type="button"></button><button id="endAgain" type="button" data-t="again">Ещё раз</button><button id="endClose" type="button" data-t="close">Закрыть</button></div><p id="endNote" role="status"></p></div>
+  <div id="rec" class="hide" role="status"><span data-t="saving">Записываю фильм, не закрывайте страницу</span><i></i></div>
+</header>
+<main id="found">
+  <section class="wrap star"><div class="in pass">
+    <figure><div id="photo"></div><figcaption data-t="photo">Настоящий снимок этой звезды. Обзор неба 2MASS в инфракрасном свете, 1997–2001 годы. Мы его не снимали.</figcaption></figure>
+    <div><h2 id="name"></h2><p id="code"></p><dl id="facts"></dl><p id="planet"></p></div>
+  </div></section>
+  <section class="wrap"><div class="in two">
+    <canvas id="sky" role="img" data-a="aria-label:chart" aria-label="Карта неба: где искать звезду"></canvas>
+    <div class="tell"><h2 data-t="skyH">Где она сегодня ночью</h2><label for="city"><span data-t="city">Город</span><select id="city"></select></label><dl id="spot"></dl><p id="hintsky"></p><div class="eye"><h3 data-t="eyeH">А эту видно глазами</h3><p id="eye"></p></div></div>
+  </div></section>
+  <section class="wrap years"><div class="in"><h2 data-t="yearsH">Каждый год приходит другая</h2><p class="lead" data-t="yearsP">Человек становится старше, и свет его дня рождения доносит уже более далёкая звезда.</p><ol id="years"></ol></div></section>
+  <section class="wrap" id="make"><div class="in make">
+    <div><h2 data-t="giftH">Соберите подарок</h2><p class="lead" data-t="giftP">Впишите имя и важные годы. Они станут остановками на пути света.</p>
+      <form class="edit" id="edit"><div class="pair"><label for="who"><span data-t="name">Чей это свет</span><input id="who" maxlength="40" autocomplete="off" data-a="placeholder:namePh"></label><label for="night"><span data-t="nightL">Какой ночью вручаете</span><input id="night" type="date"></label></div>
+        <label for="words"><span data-t="words">Ваши слова</span><textarea id="words" maxlength="120" data-a="placeholder:wordsPh"></textarea></label><label for="from"><span data-t="from">Подпись</span><input id="from" maxlength="40" autocomplete="off" data-a="placeholder:fromPh"></label>
+        <fieldset><legend data-t="stops">Остановки на пути</legend><div id="stops"></div><button id="add" type="button" data-t="add">Добавить год</button></fieldset>
+        <div class="act"><button class="main" type="submit" data-t="play">Посмотреть фильм</button><button id="send" class="hide" type="button" data-t="send">Отправить подарок</button><button id="saveFilm" type="button" data-t="saveFilm">Сохранить фильм</button><button id="sendFilm" class="main hide" type="button" data-t="sendFilm">Отправить фильм</button><button id="savePoster" type="button" data-t="savePoster">Сохранить открытку</button><button id="copy" type="button" data-t="copy">Скопировать ссылку</button></div><p class="small" id="note" role="status"></p></form></div>
+    <div><div class="look"><button id="dark" type="button" aria-pressed="true" data-t="night">Ночная</button><button id="light" type="button" aria-pressed="false" data-t="paper">Светлая</button></div><canvas id="card" role="img" data-a="aria-label:poster" aria-label="Открытка со звездой"></canvas></div>
+  </div></section>
+</main>
+<section class="wrap tele"><div class="in"><h2 data-t="telH">Дальше — настоящий телескоп</h2><p class="lead" data-t="telP">Сейчас это сайт и фильм. Следующий шаг: наш телескоп в назначенную ночь наводится на звезду человека и снимает её только для него. Этот снимок встанет в конец фильма.</p>
+  <div class="three"><div><h3 data-t="tel1">Точно</h3><p data-t="tel1p">Расстояния до звёзд измерил космический телескоп Gaia. Для взрослых свет обычно расходится с датой рождения на две-три недели.</p></div><div><h3 data-t="tel2">Честно</h3><p data-t="tel2p">Звезду нельзя купить или назвать своим именем, и здесь этого не обещают. Настоящий здесь сам свет.</p></div><div><h3 data-t="tel3">Пока не работает</h3><p data-t="tel3p">Телескопа ещё нет, заказы не принимаются. Как только он появится, об этом будет написано здесь.</p></div></div></div></section>
+<footer><p data-t="art">Поверхность звезды в фильме нарисована. Места звёзд, их цвет и расстояния настоящие.</p><p data-t="src">Данные: Gaia DR3 (Credit: ESA, Gaia DPAC) и Hipparcos (Credit: ESA), лицензия CC BY-NC 3.0 IGO, пересчитаны на 2027 год; каталог близких звёзд CNS5; NASA Exoplanet Archive; имена звёзд Международного астрономического союза; рисунки созвездий d3-celestial; карта Natural Earth. Снимки звёзд: 2MASS/UMass/IPAC-Caltech/NASA/NSF.</p><p data-t="priv">Сайт бесплатный, ничего не продаёт и не ставит cookies. Мы считаем только число заходов, просмотров и подарков. Имена и даты к нам не приходят.</p></footer>
+<noscript><p style="position:fixed;inset:auto 0 0;margin:0;max-width:none;padding:16px;background:#ffd0a0;color:#150e22;text-align:center">Фильм и карта неба рисуются в браузере. Включите JavaScript, чтобы их увидеть. Please turn on JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

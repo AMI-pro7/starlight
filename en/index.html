@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Birthday Starlight: your real birthday star</title>
+<meta name="description" content="A real star whose light set out at about the time you were born and reaches Earth tonight. Enter a date and fly along with the light.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0813">
+<meta name="counter" content="https://fivra.tech/favicon.svg">
+<link rel="canonical" href="https://ami-pro7.github.io/starlight/en/"><link rel="alternate" hreflang="ru" href="https://ami-pro7.github.io/starlight/"><link rel="alternate" hreflang="en" href="https://ami-pro7.github.io/starlight/en/"><link rel="alternate" hreflang="x-default" href="https://ami-pro7.github.io/starlight/en/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Birthday Starlight"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://ami-pro7.github.io/starlight/en/"><meta property="og:title" content="Birthday Starlight: your real birthday star"><meta property="og:description" content="A real star whose light has been flying to you all your life. Enter your birthday and fly with it."><meta property="og:image" content="https://ami-pro7.github.io/starlight/og-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Light that travelled a whole lifetime"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="touch.png">
+<link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header>
+  <div id="stage"><canvas id="film" role="img" data-a="aria-label:canvas" aria-label="Film: light flies from the star to Earth"></canvas></div>
+  <div class="top"><a class="logo" href="en/#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 17 8" stroke="var(--star)" stroke-width="2.4" stroke-linecap="round"/><circle cx="18.5" cy="6.5" r="4" fill="#fff"/></svg><span data-t="brand">Birthday Starlight</span></a><button class="lang" id="lang" type="button" lang="ru">Русский</button></div>
+  <div class="say" id="top">
+    <p id="gift" class="hide"></p>
+    <h1 data-t="h1">Light that travelled a whole lifetime</h1>
+    <p data-t="lede">Every birthday has a real star. Its light set out at about that time and has been flying to Earth ever since. Tonight it arrives.</p>
+    <form class="go" id="go"><label for="born"><span data-t="born">Date of birth</span><input id="born" type="date" min="1928-01-01" required></label><button class="main" type="submit" id="goB">Fly with the light</button></form>
+    <p id="said" aria-live="polite"></p>
+    <p class="small" data-t="hint">The film runs for about a minute. Best with sound.</p>
+  </div>
+  <div id="bar"><button id="pause" type="button">Pause</button><input id="seek" type="range" min="0" max="1000" value="0" data-a="aria-label:seek" aria-label="Position in the film"><button id="mute" type="button" aria-pressed="true" data-t="sound">Sound</button><button id="close" type="button" data-t="close">Close</button></div>
+  <div id="end"><h2 id="endH"></h2><div class="act"><button class="main" id="endGo" type="button"></button><button id="endSend" type="button"></button><button id="endAgain" type="button" data-t="again">Watch again</button><button id="endClose" type="button" data-t="close">Close</button></div><p id="endNote" role="status"></p></div>
+  <div id="rec" class="hide" role="status"><span data-t="saving">Recording the film, keep this page open</span><i></i></div>
+</header>
+<main id="found">
+  <section class="wrap star"><div class="in pass">
+    <figure><div id="photo"></div><figcaption data-t="photo">A real photograph of this star. 2MASS sky survey, infrared light, 1997–2001. We did not take it.</figcaption></figure>
+    <div><h2 id="name"></h2><p id="code"></p><dl id="facts"></dl><p id="planet"></p></div>
+  </div></section>
+  <section class="wrap"><div class="in two">
+    <canvas id="sky" role="img" data-a="aria-label:chart" aria-label="Sky chart: where to look for the star"></canvas>
+    <div class="tell"><h2 data-t="skyH">Where it is tonight</h2><label for="city"><span data-t="city">City</span><select id="city"></select></label><dl id="spot"></dl><p id="hintsky"></p><div class="eye"><h3 data-t="eyeH">And this one you can see by eye</h3><p id="eye"></p></div></div>
+  </div></section>
+  <section class="wrap years"><div class="in"><h2 data-t="yearsH">A different star every year</h2><p class="lead" data-t="yearsP">As a person grows older, the light of their birthday is brought by a star farther away.</p><ol id="years"></ol></div></section>
+  <section class="wrap" id="make"><div class="in make">
+    <div><h2 data-t="giftH">Make it a gift</h2><p class="lead" data-t="giftP">Add a name and the years that matter. They become stops along the way of the light.</p>
+      <form class="edit" id="edit"><div class="pair"><label for="who"><span data-t="name">Whose light is it</span><input id="who" maxlength="40" autocomplete="off" data-a="placeholder:namePh"></label><label for="night"><span data-t="nightL">The night you give it</span><input id="night" type="date"></label></div>
+        <label for="words"><span data-t="words">Your words</span><textarea id="words" maxlength="120" data-a="placeholder:wordsPh"></textarea></label><label for="from"><span data-t="from">Signed</span><input id="from" maxlength="40" autocomplete="off" data-a="placeholder:fromPh"></label>
+        <fieldset><legend data-t="stops">Stops along the way</legend><div id="stops"></div><button id="add" type="button" data-t="add">Add a year</button></fieldset>
+        <div class="act"><button class="main" type="submit" data-t="play">Watch the film</button><button id="send" class="hide" type="button" data-t="send">Send the gift</button><button id="saveFilm" type="button" data-t="saveFilm">Save the film</button><button id="sendFilm" class="main hide" type="button" data-t="sendFilm">Send the film</button><button id="savePoster" type="button" data-t="savePoster">Save the card</button><button id="copy" type="button" data-t="copy">Copy the link</button></div><p class="small" id="note" role="status"></p></form></div>
+    <div><div class="look"><button id="dark" type="button" aria-pressed="true" data-t="night">Night</button><button id="light" type="button" aria-pressed="false" data-t="paper">Light</button></div><canvas id="card" role="img" data-a="aria-label:poster" aria-label="Card with the star"></canvas></div>
+  </div></section>
+</main>
+<section class="wrap tele"><div class="in"><h2 data-t="telH">Next: a real telescope</h2><p class="lead" data-t="telP">Today this is a website and a film. The next step is our own telescope that turns to one person's star on the chosen night and photographs it only for them. That photograph will close the film.</p>
+  <div class="three"><div><h3 data-t="tel1">Accurate</h3><p data-t="tel1p">Distances were measured by the Gaia space telescope. For adults the light usually differs from the birthday by two or three weeks.</p></div><div><h3 data-t="tel2">Honest</h3><p data-t="tel2p">A star cannot be bought or officially named, and nobody promises that here. What is real is the light itself.</p></div><div><h3 data-t="tel3">Not working yet</h3><p data-t="tel3p">There is no telescope yet and no orders are taken. When it is ready, this page will say so.</p></div></div></div></section>
+<footer><p data-t="art">The surface of the star in the film is drawn. Star positions, colours and distances are real.</p><p data-t="src">Data: Gaia DR3 (Credit: ESA, Gaia DPAC) and Hipparcos (Credit: ESA), CC BY-NC 3.0 IGO licence, recalculated for 2027; the CNS5 catalogue of nearby stars; NASA Exoplanet Archive; star names of the International Astronomical Union; constellation figures by d3-celestial; Natural Earth map. Star photographs courtesy of 2MASS/UMass/IPAC-Caltech/NASA/NSF.</p><p data-t="priv">The site is free, sells nothing and sets no cookies. We count only visits, views and gifts. Names and dates never reach us.</p></footer>
+<noscript><p style="position:fixed;inset:auto 0 0;margin:0;max-width:none;padding:16px;background:#ffd0a0;color:#150e22;text-align:center">The film and the sky chart are drawn in your browser. Please turn on JavaScript to see them.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
