@@ -13,7 +13,8 @@ export const span = (y) => { let a = Math.floor(y), m = Math.round((y - a) * 12)
 export const date = (n, y = "numeric") => new Date(Math.round(n * DAY)).toLocaleDateString(lang === "ru" ? "ru-RU" : "en-GB", { day: "numeric", month: "long", ...(y && { year: y }), timeZone: "UTC" }).replace(/\s*г\.$/, "").replace(/ /g, "\u00a0"); // дата не рвётся на две строки
 export const trillions = (ly) => count(Math.max(0.1, ly * 9.4607 < 10 ? Math.round(ly * 94.607) / 10 : Math.round(ly * 9.4607)), ["триллион километров", "триллиона километров", "триллионов километров"], ["trillion km", "trillion km"]);
 export const starName = (s) => (lang === "ru" ? s.ru : s.en);
-export const conName = (sky, id) => sky.con[id]?.[lang === "ru" ? 0 : 1] ?? id;
+const EN_CON = { CMa: "Canis Major", UMa: "Ursa Major", Boo: "Boötes" }; // в источнике рисунков эти имена записаны иначе, чем принято
+export const conName = (sky, id) => (lang === "ru" ? sky.con[id]?.[0] : EN_CON[id] || sky.con[id]?.[1]) ?? id;
 export const cityName = (c) => c[lang === "ru" ? 0 : 1];
 export const colour = (c) => { const i = c < 0.35 ? 0 : c < 0.72 ? 1 : c < 1.05 ? 2 : c < 1.75 ? 3 : 4; return (lang === "ru" ? ["голубовато-белая", "белая", "жёлтая, как Солнце", "оранжевая", "красная"] : ["blue-white", "white", "yellow, like the Sun", "orange", "red"])[i]; };
 const WAY = { ru: ["на север", "на северо-восток", "на восток", "на юго-восток", "на юг", "на юго-запад", "на запад", "на северо-запад"], en: ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"] };

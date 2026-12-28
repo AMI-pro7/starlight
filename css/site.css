@@ -57,6 +57,11 @@ form.edit{display:grid;gap:18px;margin-top:28px}.pair{display:grid;grid-template
 fieldset{border:0;margin:0;padding:0}legend{padding:0;color:var(--dim);font-size:15px;margin-bottom:8px}
 .act{display:flex;flex-wrap:wrap;gap:12px}#card{width:100%;display:block;border-radius:4px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
 .look{display:flex;gap:10px;margin:0 0 16px}.look button[aria-pressed=true]{background:var(--star);color:var(--on)}
+/* звёзды по возрасту и ответы: только в открытой сборке, tools/ages.mjs */
+.ages table{width:100%;border-collapse:collapse;margin:32px 0 clamp(48px,6vw,80px)}.ages :is(th,td){text-align:left;vertical-align:baseline;padding:13px 20px 13px 0;border-top:1px solid var(--line);font-weight:400}.ages thead th{border-top:0;color:var(--dim);font-size:15px}.ages tbody th{color:var(--star);white-space:nowrap}.ages td b{font:400 21px/1.25 "Svet Digits",Prata,Georgia,serif}.ages td small{display:inline-block;margin-left:12px;color:var(--dim);font-size:15px}
+.ages details{border-top:1px solid var(--line)}.ages h2+details{margin-top:24px}.ages summary{cursor:pointer;padding:16px 0;font-size:18px;min-height:44px}.ages details p{padding:0 0 20px;color:var(--dim)}
+html[lang=en] .ages[lang=ru],html[lang=ru] .ages[lang=en]{display:none}
+@media(max-width:560px){.ages :is(th,td){padding-right:12px;font-size:15.5px}.ages td b{font-size:19px}.ages td small{display:block;margin:0}.ages :is(th,td):nth-child(4){display:none}}
 /* телескоп */
 .tele{background:linear-gradient(#0a0813,#2a1630)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-top:40px}.three div{display:grid;gap:10px;align-content:start}.three p,.lead{color:var(--dim)}.lead{margin-top:18px;font-size:18px}
 footer{background:#150d1f;padding:36px var(--g) 56px;font-size:15px;color:var(--dim)}footer p{max-width:100ch;margin:0 0 12px}

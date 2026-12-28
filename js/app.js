@@ -33,7 +33,7 @@ const link = () => { const q = new URLSearchParams({ b: S.born, n: S.night }); i
 
 // ── слова ─────────────────────────────────────────────────────────
 function words() {
-  document.documentElement.lang = getLang(); document.title = t("title");
+  if (document.documentElement.lang !== getLang()) document.title = t("title"); document.documentElement.lang = getLang(); // заголовок страницы на её языке не трогаем: его читает поиск
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = t(e.dataset.t);
   for (const e of document.querySelectorAll("[data-a]")) { const [a, k] = e.dataset.a.split(":"); e.setAttribute(a, t(k)); }
   $("lang").textContent = getLang() === "ru" ? "English" : "Русский"; $("lang").lang = getLang() === "ru" ? "en" : "ru"; $("gift").textContent = t("gift", { n: S.name }); $("gift").classList.toggle("hide", !S.gift); document.body.classList.toggle("gifted", S.gift); $("goB").textContent = t(S.gift ? "openGift" : "go"); $("send").classList.toggle("hide", !hand);
