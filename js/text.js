@@ -48,7 +48,7 @@ const T = {
     zen: "над головой", N: "С", E: "В", S: "Ю", W: "З", moon: "Луна", gl: "Браузер не показывает трёхмерную графику, поэтому фильм здесь недоступен. Всё остальное работает.",
     openGift: "Открыть подарок", send: "Отправить подарок", sendFilm: "Отправить фильм", again: "Ещё раз", shareText: "Фильм о свете, который летел к Земле всю жизнь", shareNamed: "{n}, это свет твоего дня рождения. Он летел к тебе всю жизнь",
     endH: "Подарите такой фильм близкому человеку", endMake: "Собрать подарок", endOwnH: "А какая звезда у вас?", endOwn: "Найти свою звезду",
-    priv: "Сайт бесплатный, ничего не продаёт и не ставит cookies. Мы считаем только число заходов, просмотров и подарков. Имена и даты к нам не приходят.",
+    priv: "Сайт бесплатный, ничего не продаёт и не ставит cookies. Мы считаем только число заходов, просмотров и подарков и видим, с какого сайта пришли. Имена и даты к нам не приходят.",
     // фильм
     m1: "Начинается новая жизнь", m2a: "В те же дни", m2b: "Примерно в те же дни", m2c: "Примерно в то же время", m2: "от звезды {s} отделяется свет", m2s: "созвездие {c}, {k} от Земли", m3: "Он летит к Земле", age: "{n}", ageL: "пройдено", m4: "Впереди Солнце", m5: "И маленькая Земля", m6: "Этой ночью свет долетел", m7: "Вот эта звезда", m7s: "настоящий снимок, обзор неба 2MASS", ownPhoto: "снято этой ночью нашим телескопом", m8: "Свет вышел {a}, пришёл {b}",
   },
@@ -77,7 +77,7 @@ const T = {
     zen: "overhead", N: "N", E: "E", S: "S", W: "W", moon: "Moon", gl: "This browser does not show 3D graphics, so the film is not available. Everything else works.",
     openGift: "Open the gift", send: "Send the gift", sendFilm: "Send the film", again: "Watch again", shareText: "A film about light that flew to Earth for a whole lifetime", shareNamed: "{n}, this is the light of your birthday. It was on its way to you all your life",
     endH: "Give this film to someone you love", endMake: "Make a gift", endOwnH: "Which star is yours?", endOwn: "Find my star",
-    priv: "The site is free, sells nothing and sets no cookies. We count only visits, views and gifts. Names and dates never reach us.",
+    priv: "The site is free, sells nothing and sets no cookies. We count only visits, views and gifts, and see which site you came from. Names and dates never reach us.",
     m1: "A new life begins", m2a: "In those very days", m2b: "At about that time", m2c: "At about that time", m2: "light leaves the star {s}", m2s: "constellation {c}, {k} from Earth", m3: "It flies towards Earth", age: "{n}", ageL: "covered", m4: "The Sun lies ahead", m5: "And the little Earth", m6: "Tonight the light has arrived", m7: "This is the star", m7s: "a real photograph, 2MASS sky survey", ownPhoto: "taken tonight by our telescope", m8: "Left on {a}, arrived on {b}",
   },
 };

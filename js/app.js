@@ -11,8 +11,12 @@ const $ = (id) => document.getElementById(id), KEY = "birthday-light", still = m
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 const S = { gift: false, born: "1995-03-14", night: todayIso(), name: "", from: "", text: "", events: null, city: homeCity(), paper: false };
 const hand = !framed && !!navigator.share && matchMedia("(pointer:coarse)").matches; // можно отправить прямо с телефона
-// Свой счётчик: только название события и язык. Дата рождения и имя никуда не уходят.
-const counter = document.querySelector("meta[name=counter]")?.content, count = (what) => { if (counter && !navigator.globalPrivacyControl) new Image().src = `${counter}?svet=${what}-${getLang()}&r=${Math.random().toString(36).slice(2, 8)}`; };
+// Свой счётчик: только название события, язык и сайт, с которого пришли. Дата рождения и имя никуда не уходят. Каждое событие один раз за заход.
+const counter = document.querySelector("meta[name=counter]")?.content, told = new Set(), count = (what) => {
+  const n = navigator; if (!counter || told.has(what) || n.globalPrivacyControl || n.doNotTrack === "1") return; told.add(what);
+  try { const body = JSON.stringify({ s: "starlight", e: what, l: getLang(), r: document.referrer && new URL(document.referrer).hostname });
+    if (!n.sendBeacon?.(counter, body)) fetch(counter, { method: "POST", body, mode: "no-cors", keepalive: true, credentials: "omit" }).catch(() => {}); } catch { /* счётчик не мешает сайту */ }
+};
 let STARS = [], SKY, space = null, film = null, now = null, downloads = null, glError = false;
 
 // ── память и ссылка ────────────────────────────────────────────────
