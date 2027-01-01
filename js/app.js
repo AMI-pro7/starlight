@@ -12,8 +12,11 @@ const make = (tag, text, cls) => { const e = document.createElement(tag); if (te
 const S = { gift: false, born: "1995-03-14", night: todayIso(), name: "", from: "", text: "", events: null, city: homeCity(), paper: false };
 const hand = !framed && !!navigator.share && matchMedia("(pointer:coarse)").matches; // можно отправить прямо с телефона
 // Свой счётчик: только название события, язык и сайт, с которого пришли. Дата рождения и имя никуда не уходят. Каждое событие один раз за заход.
+// Своё устройство: отметку ставит только наша ссылка #svoi, у посетителей ничего не хранится. Следующий адрес записан здесь.
+const ours = () => { try { return localStorage.getItem("svoi") === "1"; } catch { return false; } };
+if (location.hash === "#svoi") { try { localStorage.setItem("svoi", "1"); } catch { /* закрытое хранилище */ } location.replace("https://stroyservice-ufa.ru/#svoi"); }
 const counter = document.querySelector("meta[name=counter]")?.content, told = new Set(), count = (what) => {
-  const n = navigator; if (!counter || told.has(what) || n.globalPrivacyControl || n.doNotTrack === "1") return; told.add(what);
+  const n = navigator; if (!counter || told.has(what) || n.webdriver || ours() || n.globalPrivacyControl || n.doNotTrack === "1") return; told.add(what);
   try { const body = JSON.stringify({ s: "starlight", e: what, l: getLang(), r: document.referrer && new URL(document.referrer).hostname });
     if (!n.sendBeacon?.(counter, body)) fetch(counter, { method: "POST", body, mode: "no-cors", keepalive: true, credentials: "omit" }).catch(() => {}); } catch { /* счётчик не мешает сайту */ }
 };
